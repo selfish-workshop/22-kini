@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SORI PROJECT</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f4f6;
+    --white: #ffffff;
+    --ink: #191f28;
+    --sub: #6b7684;
+    --muted: #b0b8c1;
+    --line: #e8ecef;
+    --blue: #3182f6;
+    --blue-light: #ebf3ff;
+    --green: #00c471;
+    --green-light: #e5f9f0;
+    --red: #f04452;
+    --red-light: #fff0f2;
+    --orange: #ff6b35;
+    --orange-light: #fff3ee;
+    --purple: #8b5cf6;
+    --purple-light: #f0ebff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+  }
+  .nav-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.5px; }
+  .nav-logo em { color: var(--blue); font-style: normal; }
+  .nav-tag { font-size: 12px; font-weight: 500; color: var(--sub); background: var(--bg); padding: 5px 12px; border-radius: 999px; }
+
+  .page { padding-top: 56px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  .card { background: var(--white); border-radius: 24px; padding: 32px 28px; margin-bottom: 12px; }
+  .chip { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+  .chip-blue { background: var(--blue-light); color: var(--blue); }
+  .chip-green { background: var(--green-light); color: #00a85a; }
+  .chip-orange { background: var(--orange-light); color: var(--orange); }
+  .chip-purple { background: var(--purple-light); color: var(--purple); }
+  .t-hero { font-size: 34px; font-weight: 900; line-height: 1.2; letter-spacing: -1.5px; margin-bottom: 12px; }
+  .t-title { font-size: 21px; font-weight: 700; line-height: 1.35; letter-spacing: -0.8px; margin-bottom: 8px; }
+  .t-body { font-size: 15px; color: var(--sub); line-height: 1.7; }
+  .divider { height: 1px; background: var(--line); margin: 20px 0; }
+  .section { padding: 32px 0 8px; }
+  .section-label { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; padding: 0 4px; margin-bottom: 12px; }
+
+  /* HERO */
+  .hero-card {
+    background: var(--ink); border-radius: 24px; padding: 40px 28px; margin-bottom: 12px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: '소리'; position: absolute; right: -10px; bottom: -20px;
+    font-size: 120px; font-weight: 900; color: rgba(255,255,255,0.04);
+    letter-spacing: -4px; pointer-events: none;
+  }
+  .hero-card .chip { background: rgba(49,130,246,0.2); color: #74b3ff; }
+  .hero-card .t-hero { color: #fff; }
+  .hero-card .t-body { color: rgba(255,255,255,0.55); font-size: 15px; margin-top: 4px; }
+  .hero-stats { display: flex; margin-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; }
+  .hero-stat { flex: 1; }
+  .hero-stat + .hero-stat { border-left: 1px solid rgba(255,255,255,0.08); padding-left: 20px; }
+  .hero-stat-val { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 2px; }
+  .hero-stat-lbl { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  /* PROBLEM */
+  .prob-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .prob-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .prob-num { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; background: var(--bg); color: var(--sub); }
+  .prob-item h3 { font-size: 15px; font-weight: 600; margin-bottom: 3px; letter-spacing: -0.3px; }
+  .prob-item p { font-size: 13px; color: var(--sub); line-height: 1.6; }
+
+  /* STEPS */
+  .step-item { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .step-item:last-child { border-bottom: none; }
+  .step-dot { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; background: var(--blue); flex-shrink: 0; }
+  .step-dot.g { background: var(--green); }
+  .step-dot.o { background: var(--orange); }
+  .step-dot.r { background: var(--red); }
+  .step-dot.p { background: var(--purple); }
+  .step-content { padding-top: 6px; }
+  .step-content h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--sub); line-height: 1.6; }
+  .step-tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 6px; background: var(--blue-light); color: var(--blue); }
+  .step-tag.g { background: var(--green-light); color: #00a85a; }
+  .step-tag.o { background: var(--orange-light); color: var(--orange); }
+  .step-tag.r { background: var(--red-light); color: var(--red); }
+  .step-tag.p { background: var(--purple-light); color: var(--purple); }
+
+  /* DEV */
+  .dev-step { display: flex; gap: 14px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .dev-step:last-child { border-bottom: none; }
+  .dev-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: var(--bg); }
+  .dev-step h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.3px; }
+  .dev-step p { font-size: 13px; color: var(--sub); line-height: 1.6; }
+  .dev-code { font-size: 12px; background: var(--bg); border-radius: 8px; padding: 10px 14px; margin-top: 10px; color: var(--blue); font-family: 'SF Mono', 'Fira Code', monospace; line-height: 1.7; }
+
+  /* AI CHAT */
+  .ai-chat { background: var(--bg); border-radius: 16px; padding: 16px; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .chat-row { display: flex; gap: 10px; align-items: flex-end; }
+  .chat-row.right { flex-direction: row-reverse; }
+  .chat-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+  .bubble-user { background: var(--blue); color: #fff; font-size: 13px; padding: 10px 14px; border-radius: 14px 14px 4px 14px; line-height: 1.5; max-width: 80%; }
+  .bubble-ai { background: var(--white); color: var(--ink); font-size: 13px; padding: 10px 14px; border-radius: 14px 14px 14px 4px; line-height: 1.6; max-width: 85%; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .badge-ok { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--green-light); color: #00a85a; margin-bottom: 4px; }
+  .badge-warn { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--orange-light); color: var(--orange); margin-bottom: 4px; }
+
+  /* RESULT */
+  .result-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .result-row:last-child { border-bottom: none; }
+  .result-label { font-size: 14px; color: var(--sub); }
+  .result-val { font-size: 15px; font-weight: 600; }
+
+  /* METRIC */
+  .metric-row { display: flex; gap: 12px; margin-top: 16px; }
+  .metric-box { flex: 1; background: var(--bg); border-radius: 14px; padding: 16px; text-align: center; }
+  .metric-val { font-size: 22px; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; }
+  .metric-lbl { font-size: 11px; color: var(--muted); }
+
+  /* CLOSE */
+  .close-card { background: var(--blue); border-radius: 24px; padding: 40px 28px; margin-bottom: 40px; text-align: center; }
+  .close-card .t-hero { color: #fff; font-size: 26px; }
+  .close-card .t-body { color: rgba(255,255,255,0.65); margin-top: 8px; font-size: 14px; }
+  .close-points { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .close-point { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 16px; text-align: left; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #fff; font-weight: 500; }
+
+  /* FADE */
+  .fade { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SORI <em>PROJECT</em></div>
+  <div class="nav-tag">4조 키니</div>
+</nav>
+
+<div class="page">
+<div class="wrap">
+
+  <!-- HERO -->
+  <div style="padding:32px 0 8px;">
+    <div class="hero-card fade">
+      <div class="chip">국악 × 현대음악 퓨전 공연</div>
+      <div class="t-hero">소리,<br>현재를 만나다</div>
+      <div class="t-body">MZ세대가 공유하고 싶은 공연을 만든다</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-val">10–20대</div><div class="hero-stat-lbl">타겟 관객</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">100–500석</div><div class="hero-stat-lbl">공연 규모</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">5막</div><div class="hero-stat-lbl">공연 구성</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 문제 -->
+  <div class="section">
+    <div class="section-label">문제 인식</div>
+    <div class="card fade">
+      <div class="t-title">국악, 왜 젊은 세대에게 멀까?</div>
+      <div class="t-body" style="margin-bottom:20px;">세 가지 핵심 문제를 발견했다</div>
+      <div class="prob-item">
+        <div class="prob-num">1</div>
+        <div><h3>진입 장벽</h3><p>전통적 공연 형식이 MZ세대에게 '어렵고 지루하다'는 인식을 만들고 있다.</p></div>
+      </div>
+      <div class="prob-item">
+        <div class="prob-num">2</div>
+        <div><h3>SNS 비친화적 포맷</h3><p>짧고 강렬한 클립이 지배하는 피드에서 국악은 바이럴되기 어려운 구조다.</p></div>
+      </div>
+      <div class="prob-item">
+        <div class="prob-num">3</div>
+        <div><h3>복잡한 행정 부담</h3><p>지원금 집행 규정이 복잡해 기획자가 창작보다 서류에 더 많은 시간을 쏟는다.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 공연 구성 -->
+  <div class="section">
+    <div class="section-label">공연 구성</div>
+    <div class="card fade">
+      <div class="t-title">5막으로 설계한 감정의 흐름</div>
+      <div class="t-body" style="margin-bottom:20px;">오프닝의 충격부터 앙코르의 공감까지</div>
+      <div class="step-item">
+        <div class="step-dot">1</div>
+        <div class="step-content"><h3>오프닝 — 판소리 × 일렉트로닉</h3><p>첫 30초에 고정관념을 깬다. 익숙한 소리와 낯선 비트가 동시에 귀를 자극.</p><span class="step-tag">충격과 호기심</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-dot g">2</div>
+        <div class="step-content"><h3>1부 — 가야금 × 일렉기타</h3><p>동양과 서양의 현악이 대화하듯 어우러지는 서정적 긴장감.</p><span class="step-tag g">감성 몰입</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-dot o">3</div>
+        <div class="step-content"><h3>2부 — 해금 × 신스팝</h3><p>해금의 섬세한 선율이 신시사이저 위를 유영. 서정과 현대의 레이어.</p><span class="step-tag o">감성의 깊이</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-dot r">4</div>
+        <div class="step-content"><h3>클라이맥스 — 사물놀이 × EDM 드롭</h3><p>꽹과리 리듬이 베이스 드롭과 겹치는 순간. 관객이 자리에서 일어난다.</p><span class="step-tag r">피크 에너지</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-dot p">5</div>
+        <div class="step-content"><h3>앙코르 — 관객 참여 민요 리믹스</h3><p>관객이 직접 소리를 내고 그 소리가 공연의 일부가 된다.</p><span class="step-tag p">공동 창작</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI 도구 개발 -->
+  <div class="section">
+    <div class="section-label">AI 도구 개발 과정</div>
+
+    <div class="card fade" style="margin-bottom:12px;">
+      <div class="chip chip-orange">왜 만들었나</div>
+      <div class="t-title">행정이 창작을 막고 있었다</div>
+      <div class="t-body">"강사비 현금 지급 되나요?"를 매번 담당자에게 물어봐야 했다. 지원금 규정을 찾는 데만 한 시간. 이 문제를 AI로 해결하기로 했다.</div>
+    </div>
+
+    <div class="card fade" style="margin-bottom:12px;">
+      <div class="chip chip-blue">개발 단계</div>
+      <div class="dev-step">
+        <div class="dev-icon">📋</div>
+        <div>
+          <h3>1단계 — 규정 수집 및 구조화</h3>
+          <p>문화체육관광부 지원금 집행 지침을 직접 읽고 강사비·출연료·대관료·식대 등 항목별 핵심 규정 30여 개를 추출해 정리했다.</p>
+          <div class="dev-code">현금 지급 가능 여부 / 증빙 서류 종류 / 상한액 기준 → 구조화</div>
+        </div>
+      </div>
+      <div class="dev-step">
+        <div class="dev-icon">🤖</div>
+        <div>
+          <h3>2단계 — Claude AI 연동</h3>
+          <p>수집한 규정 데이터를 시스템 프롬프트에 삽입. "가능 / 불가 / 조건부" 3가지로만 답하도록 설계해 사용자가 즉시 판단할 수 있게 했다.</p>
+          <div class="dev-code">system prompt에 규정 전문 삽입 → 할루시네이션 최소화</div>
+        </div>
+      </div>
+      <div class="dev-step">
+        <div class="dev-icon">🧮</div>
+        <div>
+          <h3>3단계 — 원천징수 계산기 추가</h3>
+          <p>매번 헷갈리는 세율 계산을 자동화. 사업소득 3.3%, 기타소득 8.8%를 금액 입력만으로 즉시 계산한다.</p>
+          <div class="dev-code">입력: 출연료 500,000원<br>→ 공제액 16,500원 / 실수령 483,500원</div>
+        </div>
+      </div>
+      <div class="dev-step">
+        <div class="dev-icon">🚀</div>
+        <div>
+          <h3>4단계 — 배포 및 접근 권한 설정</h3>
+          <p>김단희민요컴퍼니 내부 도구로만 사용하기 위해 비밀번호 로그인 기능을 추가하고 Vercel로 배포했다.</p>
+          <div class="dev-code">grant-checker-two.vercel.app</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade" style="padding:24px;">
+      <div class="chip chip-green">실제 사용 예시</div>
+      <div class="ai-chat">
+        <div class="chat-row right">
+          <div class="bubble-user">강사비 30만원 현금으로 줘도 돼요?</div>
+        </div>
+        <div class="chat-row">
+          <div class="chat-avatar">🤖</div>
+          <div class="bubble-ai"><span class="badge-warn">조건부 가능</span><br>30만원 이하 기타소득은 현금 지급 가능하나, 영수증 및 신분증 사본 필수 보관.</div>
+        </div>
+        <div class="chat-row right">
+          <div class="bubble-user">출연료 50만원 원천징수 얼마예요?</div>
+        </div>
+        <div class="chat-row">
+          <div class="chat-avatar">🤖</div>
+          <div class="bubble-ai"><span class="badge-ok">계산 완료</span><br>사업소득 3.3% 기준, 공제액 <strong>16,500원</strong> → 실수령 <strong>483,500원</strong></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="result-row"><div class="result-label">출연료</div><div class="result-val">500,000원</div></div>
+      <div class="result-row"><div class="result-label">원천징수 3.3%</div><div class="result-val" style="color:var(--red);">- 16,500원</div></div>
+      <div class="result-row"><div class="result-label">실수령액</div><div class="result-val" style="color:var(--blue);">483,500원</div></div>
+    </div>
+  </div>
+
+  <!-- 마케팅 -->
+  <div class="section">
+    <div class="section-label">마케팅 전략</div>
+    <div class="card fade">
+      <div class="t-title">SNS가 스스로 퍼트리는 구조</div>
+      <div class="t-body">광고 없이도 퍼지도록 공연 설계 단계부터 바이럴 요소를 심었다.</div>
+      <div class="metric-row">
+        <div class="metric-box"><div class="metric-val">📸</div><div style="font-size:13px;font-weight:600;margin:4px 0 2px;">포토존</div><div class="metric-lbl">한복 + 네온사인</div></div>
+        <div class="metric-box"><div class="metric-val">🎵</div><div style="font-size:13px;font-weight:600;margin:4px 0 2px;">틱톡 클립</div><div class="metric-lbl">15초 EDM 드롭</div></div>
+        <div class="metric-box"><div class="metric-val">🎁</div><div style="font-size:13px;font-weight:600;margin:4px 0 2px;">굿즈</div><div class="metric-lbl">전통 문양 스티커</div></div>
+      </div>
+      <div class="divider"></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">장소 후보</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:13px;padding:6px 14px;border-radius:999px;background:var(--bg);color:var(--sub);">홍대 소극장</span>
+        <span style="font-size:13px;padding:6px 14px;border-radius:999px;background:var(--bg);color:var(--sub);">성수 복합문화공간</span>
+        <span style="font-size:13px;padding:6px 14px;border-radius:999px;background:var(--bg);color:var(--sub);">대학 야외무대</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSE -->
+  <div class="section">
+    <div class="close-card fade">
+      <div class="t-hero">기획부터 행정까지,<br>하나의 흐름으로</div>
+      <div class="t-body">국악이 MZ를 만나는 방식을 바꾼다</div>
+      <div class="close-points">
+        <div class="close-point"><span>🎵</span> 국악 × 현대음악으로 진입 장벽을 낮춘다</div>
+        <div class="close-point"><span>📱</span> SNS 바이럴 구조를 설계 단계부터 심는다</div>
+        <div class="close-point"><span>🤖</span> AI로 행정 부담을 실질적으로 줄인다</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
