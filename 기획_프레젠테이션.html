@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SORI PROJECT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #191919; }
+  .slide { padding: 2.5rem 2rem; border-bottom: 1px solid #f0f0f0; max-width: 680px; margin: 0 auto; }
+  .slide:last-child { border-bottom: none; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 999px; margin-bottom: 1rem; }
+  .chip-purple { background: #EEEDFE; color: #3C3489; }
+  .chip-teal { background: #E1F5EE; color: #085041; }
+  .chip-amber { background: #FAEEDA; color: #633806; }
+  .chip-blue { background: #E6F1FB; color: #0C447C; }
+  .chip-coral { background: #FAECE7; color: #712B13; }
+  h1 { font-size: 28px; font-weight: 500; line-height: 1.3; margin-bottom: 8px; }
+  h2 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+  h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .sub { font-size: 15px; color: #666; line-height: 1.6; }
+  .card { background: #f7f7f5; border-radius: 12px; padding: 1rem 1.25rem; }
+  .card-white { background: #fff; border: 1px solid #ebebeb; border-radius: 12px; padding: 1rem 1.25rem; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 1.25rem; }
+  .metric-label { font-size: 12px; color: #888; margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 500; }
+  .row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-purple { background: #7F77DD; }
+  .dot-teal { background: #1D9E75; }
+  .dot-amber { background: #BA7517; }
+  .divider { height: 1px; background: #f0f0f0; margin: 1.25rem 0; }
+  .tag { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 6px; border: 1px solid #e0e0e0; color: #666; margin: 3px 3px 0 0; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; background: #EEEDFE; color: #3C3489; }
+  .url { font-size: 13px; color: #185FA5; font-family: monospace; background: #E6F1FB; padding: 8px 14px; border-radius: 8px; display: inline-block; margin-top: 8px; text-decoration: none; }
+  .flex-col { display: flex; flex-direction: column; gap: 10px; margin-top: 1.25rem; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <span class="chip chip-purple">SORI PROJECT</span>
+  <h1>국악이 MZ를 만나는 방식</h1>
+  <p class="sub" style="margin-top: 8px;">국악 X 현대음악 퓨전 공연 기획 — 그리고 이를 실현하기 위한 AI 도구까지</p>
+  <div class="divider"></div>
+  <p class="sub" style="font-size: 13px;">4조 키니</p>
+</div>
+
+<div class="slide">
+  <span class="chip chip-amber">문제 인식</span>
+  <h2>국악, 왜 젊은 세대에게 멀까?</h2>
+  <div class="flex-col">
+    <div class="card-white"><div class="row" style="margin:0;"><div class="dot dot-amber" style="margin-top:4px;"></div><p class="sub">공연 형식이 전통적이고 접근하기 어렵다는 인식</p></div></div>
+    <div class="card-white"><div class="row" style="margin:0;"><div class="dot dot-amber" style="margin-top:4px;"></div><p class="sub">SNS에서 바이럴되기 어려운 포맷</p></div></div>
+    <div class="card-white"><div class="row" style="margin:0;"><div class="dot dot-amber" style="margin-top:4px;"></div><p class="sub">공연 기획 시 지원금 집행 규정이 복잡해 행정 부담 큼</p></div></div>
+  </div>
+</div>
+
+<div class="slide">
+  <span class="chip chip-teal">솔루션</span>
+  <h2>SORI — 소리, 현재를 만나다</h2>
+  <p class="sub" style="margin-top: 8px;">전통의 소리에 현대의 리듬을 입혀 MZ세대가 공유하고 싶은 공연을 만든다</p>
+  <div class="grid2">
+    <div class="card"><p class="metric-label">타겟</p><p class="metric-value">10–20대</p></div>
+    <div class="card"><p class="metric-label">규모</p><p class="metric-value">100–500명</p></div>
+  </div>
+</div>
+
+<div class="slide">
+  <span class="chip chip-purple">공연 구성</span>
+  <h2>5막으로 쌓아가는 몰입감</h2>
+  <div class="flex-col">
+    <div class="row"><div class="step-num">1</div><div><h3>오프닝</h3><p class="sub">판소리 + 일렉트로닉 비트 — 첫 인상으로 고정관념을 깬다</p></div></div>
+    <div class="row"><div class="step-num">2</div><div><h3>1부</h3><p class="sub">가야금 X 기타 세션 — 현악의 공명</p></div></div>
+    <div class="row"><div class="step-num">3</div><div><h3>2부</h3><p class="sub">해금 X 신스팝 — 서정과 현대의 레이어</p></div></div>
+    <div class="row"><div class="step-num">4</div><div><h3>클라이맥스</h3><p class="sub">사물놀이 X EDM 드롭 — 에너지 폭발</p></div></div>
+    <div class="row"><div class="step-num">5</div><div><h3>앙코르</h3><p class="sub">관객 참여형 민요 리믹스 — 함께 만드는 마무리</p></div></div>
+  </div>
+</div>
+
+<div class="slide">
+  <span class="chip chip-blue">마케팅 전략</span>
+  <h2>SNS가 스스로 퍼트리게 만든다</h2>
+  <div class="flex-col">
+    <div class="card-white"><h3>포토존</h3><p class="sub">한복 + 네온사인 조합 — 인스타그램 저장 유도</p></div>
+    <div class="card-white"><h3>틱톡 클립</h3><p class="sub">사물놀이 X EDM 클라이맥스 15초 클립 배포</p></div>
+    <div class="card-white"><h3>굿즈</h3><p class="sub">전통 문양 스티커 · 디지털 앨범 — 소장 욕구 자극</p></div>
+  </div>
+  <div style="margin-top: 1rem;">
+    <p class="sub" style="font-size: 13px; margin-bottom: 8px;">장소 후보</p>
+    <span class="tag">홍대 소극장</span>
+    <span class="tag">성수 복합문화공간</span>
+    <span class="tag">대학 야외무대</span>
+  </div>
+</div>
+
+<div class="slide">
+  <span class="chip chip-coral">AI 도구</span>
+  <h2>공연을 기획하면, 행정은 AI가</h2>
+  <p class="sub" style="margin-top: 8px;">지원금 집행 규정을 매번 찾아보는 번거로움을 없앴다</p>
+  <div class="flex-col">
+    <div class="card-white"><h3>규정 확인</h3><p class="sub">"강사비 현금 지급 가능해?" → AI가 즉시 가능/불가/조건부 판정</p></div>
+    <div class="card-white"><h3>원천징수 계산기</h3><p class="sub">사업소득 3.3% · 기타소득 8.8% 자동 계산</p></div>
+    <div class="card-white"><h3>지출 현황 기록</h3><p class="sub">항목별 기록 + 합계 자동 집계</p></div>
+  </div>
+  <a href="https://grant-checker-two.vercel.app" class="url">grant-checker-two.vercel.app</a>
+</div>
+
+<div class="slide">
+  <span class="chip chip-purple">정리</span>
+  <h2>기획부터 행정까지, 하나의 흐름으로</h2>
+  <div class="flex-col">
+    <div class="row"><div class="dot dot-purple"></div><p class="sub">국악 X 현대음악으로 MZ세대의 진입 장벽을 낮춘다</p></div>
+    <div class="row"><div class="dot dot-teal"></div><p class="sub">SNS 바이럴 구조를 공연 설계 단계부터 심는다</p></div>
+    <div class="row"><div class="dot dot-amber"></div><p class="sub">AI 도구로 기획자의 행정 부담을 실질적으로 줄인다</p></div>
+  </div>
+</div>
+
+</body>
+</html>
